@@ -20,7 +20,7 @@ int main() {
 
   for (const auto &[col1, row1] : coords) {
     for (const auto &[col2, row2] : coords) {
-      // skip non-matching row/col
+      // ensure the second point is right and below the first
       if (col2 <= col1 || row2 <= row1)
         continue;
       // check side lengths match
