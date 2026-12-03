@@ -24,4 +24,6 @@ template <typename T> std::vector<T> read_file(std::string path) {
   return {std::istream_iterator<T>(inputFile), std::istream_iterator<T>()};
 }
 
+std::vector<std::string> stringToGrid(const std::string &input);
+
 } // namespace fi
