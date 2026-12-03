@@ -1,9 +1,7 @@
+#include "../util/file_input.hpp"
 #include <algorithm>
-#include <fstream>
 #include <iostream>
-#include <iterator>
 #include <map>
-#include <string>
 
 int traverse(std::string &input) {
   std::string pattern{"roygbv"};
@@ -35,15 +33,7 @@ void rearrange(std::string &input) {
 }
 
 int main() {
-  std::ifstream inputFile("input.txt");
-
-  if (!inputFile) {
-    std::cerr << "Could not open file! :-(" << std::endl;
-    return 1;
-  }
-
-  std::string instr{std::istream_iterator<char>(inputFile),
-                    std::istream_iterator<char>()};
+  std::string instr{fi::read_file("input.txt", fi::ReadMode::formatted)};
 
   std::cout << "Total Distance: " << traverse(instr) << std::endl;
 

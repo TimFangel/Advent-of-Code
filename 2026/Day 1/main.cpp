@@ -1,21 +1,10 @@
+#include "../util/file_input.hpp"
 #include <algorithm>
-#include <fstream>
 #include <iostream>
-#include <iterator>
 #include <vector>
 
 int main() {
-  // Open file
-  std::ifstream inputFile("input.txt");
-
-  if (!inputFile) {
-    std::cerr << "Could not open file! :-(" << std::endl;
-    return 1;
-  }
-
-  // Read file content
-  std::vector<int> nums{std::istream_iterator<int>(inputFile),
-                        std::istream_iterator<int>()};
+  std::vector<int> nums{fi::read_file<int>("input.txt")};
 
   std::sort(nums.begin(), nums.end());
 
